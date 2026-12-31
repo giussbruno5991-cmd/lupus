@@ -2894,8 +2894,9 @@ const ro=new ResizeObserver(()=>{W=cv.width=cv.clientWidth*devicePixelRatio;Hh=c
 /* ---------- avvio ---------- */
 window.lupusBack=()=>{if(!$('#style').hidden){A.styleoff();return true}if(!veil.hidden){if(veil.classList.contains('role'))return true;if($('#gate')){go('deal');return true}A.close();return true}if(S.screen==='home')return false;go({online:'home',lobby:'home',gioco:'home',players:'home',roles:S.on?'lobby':'players',deal:'home',narr:'deal',guida:'home'}[S.screen]);return true};
 window.lupusProva={SND,MU};
+if(CF)addEventListener('hashchange',()=>{if(location.hash.length===7)location.reload()});
 window.claude?.hot?.snapshot?.(()=>({S:real||S,ST}));
-const start=d=>{const ols=load('lupus-stile');if(ols&&!ols.v&&ols.pre==='rossa')store('lupus-stile',{...ols,...PRE.veleno.c,pre:'veleno',v:2});S={...blank(),...(d?.S||load('lupus-partita')||{})};ST={...DEF,...(d?.ST||load('lupus-stile')||{})};S.screen='home';sndB();style();render(1);const h=location.hash.slice(1).toUpperCase();if(CF&&/^[A-Z]{4}\d{2}$/.test(h)&&!S.on){ON.pre=h;const m=load('lupus-online');m&&m.code===h?join(h,m.name):go('online')}};
+const start=d=>{const ols=load('lupus-stile');if(ols&&!ols.v&&ols.pre==='rossa')store('lupus-stile',{...ols,...PRE.veleno.c,pre:'veleno',v:2});S={...blank(),...(d?.S||load('lupus-partita')||{})};ST={...DEF,...(d?.ST||load('lupus-stile')||{})};S.screen='home';sndB();style();render(1);const h=location.hash.slice(1).toUpperCase();if(CF&&/^[A-Z]{4}\d{2}$/.test(h)&&S.on!==h){if(S.on){S=blank();S.screen='home';save()}ON.pre=h;const m=load('lupus-online');m&&m.code===h?join(h,m.name):go('online')}};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data);
 }
 </script>
