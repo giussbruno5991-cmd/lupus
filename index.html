@@ -83,6 +83,7 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
   <div id="demo" hidden>Partita di prova<button data-act="undemo">Esci</button></div>
   <div id="view"></div>
   <div class="act" id="act"></div>
+  <footer class="firma">App realizzata dall'Ing. Giuseppe Bruno.<br>Utilizzo soggetto a preventiva autorizzazione.</footer>
   <div id="veil" hidden></div>
 </main>
 <style>
@@ -181,6 +182,8 @@ button{cursor:pointer;border:0;background:none;touch-action:manipulation}
 .esi{display:grid;gap:14px;width:100%}.bar2 b{white-space:nowrap}.bar2 small{grid-column:1/3;font-size:16px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}.bar2 i{grid-column:1/3;height:9px;border-radius:5px;background:var(--wolf)}
 .log{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .fin .rc{text-align:left}
+#app:not([data-s=home]) .firma{display:none}
+.firma{flex:none;text-align:center;font-size:12px;line-height:1.35;font-weight:500;color:var(--soft);background:color-mix(in srgb,var(--panel) 96%,#000);border-top:1px solid var(--line);padding:6px 16px calc(7px + env(safe-area-inset-bottom))}
 #toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:20;background:var(--ink);color:#1c0710;font-weight:800;border-radius:24px;padding:11px 20px;max-width:88vw}
 </style>
 <aside id="style" hidden aria-label="Stile dell'app">
